@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reset Progress</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Reset Progress</h1>
+    <p class="lead">Clear local verification progress before a new team run.</p>
+    <div class="clue">
+      <button class="btn" id="resetBtn">Clear Progress</button>
+      <p id="msg" class="msg"></p>
+    </div>
+    <div class="footer"><a class="btn small" href="index.html">Back to Home</a></div>
+  </div>
+
+  <script>
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      localStorage.clear();
+      document.getElementById('msg').textContent = 'Progress cleared. Ready for next team.';
+      document.getElementById('msg').className = 'msg success';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Block 4 — Robotics Protocol</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="common.js"></script>
+</head>
+<body onload="checkAccess(4)">
+  <div class="container">
+    <h1>Block 4 — Robotics Protocol</h1>
+    <div class="clue">
+      <p class="lead">Clue (symbolic path):</p>
+      <p>“A robot receives this terse path instruction:</p>
+      <pre><code>Right(2), Up(0), Left(2), Up(5)</code></pre>
+      <p>Take the initials of directions and their numbers, flatten into a compact token, then interpret the token into the final secret code format (hint: think acronym + year suffix). The final form must be the code to unlock the next block.</p>
+      <label>Enter the fourth secret code:</label>
+      <input id="codeInput" type="text" placeholder="Example: YTF2456" />
+      <button onclick="verifyCode(4)">Verify Block 4</button>
+      <p id="msg" class="msg"></p>
+    </div>
+    <div class="footer"><a class="btn" href="index.html">Home</a><span class="note">Round 4 of 5</span></div>
+  </div>
+</body>
+</html>

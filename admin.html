@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Live Leaderboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    table{width:100%;border-collapse:collapse;margin-top:20px}
+    th,td{border:1px solid rgba(255,255,255,0.1);padding:10px;text-align:center}
+    th{background:#0a1a3c;color:#00d1ff}
+    tr:nth-child(even){background:#081026}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🏁 Live Blockchain Hunt Leaderboard</h1>
+    <p class="lead">Real-time progress of all teams.</p>
+    <table>
+      <thead>
+        <tr><th>Team</th><th>Blocks Verified</th><th>Progress (%)</th><th>Last Updated</th></tr>
+      </thead>
+      <tbody id="leaderboard"></tbody>
+    </table>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    // Paste your config here (same as common.js)
+const firebaseConfig = {
+  apiKey: "AIzaSyBhXXzySUPgXZ-m71e3M2wN0JSLJwvqF7Y",
+  authDomain: "chain-of-secrets.firebaseapp.com",
+  projectId: "chain-of-secrets",
+  storageBucket: "chain-of-secrets.firebasestorage.app",
+  messagingSenderId: "652218369527",
+  appId: "1:652218369527:web:73aa4fdc897d77f0639af2",
+  measurementId: "G-ENY14N5J2E"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const leaderboardBody = document.getElementById("leaderboard");
+
+    const teamsRef = ref(db, "teams/");
+    onValue(teamsRef, (snapshot) => {
+      leaderboardBody.innerHTML = "";
+      const data = snapshot.val();
+      if (!data) return;
+      const teams = Object.values(data).sort((a,b)=>b.progress - a.progress);
+      teams.forEach(team => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${team.team}</td>
+          <td>${team.verifiedBlocks.join(", ") || "-"}</td>
+          <td>${team.progress}%</td>
+          <td>${team.lastUpdated}</td>
+        `;
+        leaderboardBody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>

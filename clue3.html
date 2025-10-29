@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Block 3 — Cryptic Hash</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="common.js"></script>
+</head>
+<body onload="checkAccess(3)">
+  <div class="container">
+    <h1>Block 3 — Cryptography Layer</h1>
+    <div class="clue">
+      <p class="lead">Clue (hash reasoning):</p>
+      <p>“A block without hashing is vulnerable. Compute the MD5 hash of the ASCII word <code>LAB</code>. From that MD5 digest, extract only the decimal digits in order and append <code>2025</code>. The resulting string is the secret code.”</p>
+      <p><strong>Important:</strong> Use exact MD5 (lowercase hex digest) then strip letters, keep digits order.</p>
+      <label>Enter the third secret code:</label>
+      <input id="codeInput" type="text" placeholder="Example: AWED234" />
+      <button onclick="verifyCode(3)">Verify Block 3</button>
+      <p id="msg" class="msg"></p>
+    </div>
+    <div class="footer"><a class="btn" href="index.html">Home</a><span class="note">Round 3 of 5</span></div>
+  </div>
+</body>
+</html>
